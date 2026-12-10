@@ -41,6 +41,29 @@ Uses the free app [Userscripts](https://apps.apple.com/app/userscripts/id1463298
 
 **On/off:** click the Userscripts icon in the toolbar and switch the script off or on, then reload the page.
 
+### If "Install" doesn't show up
+
+Use one of these two ways instead. Both end up in the same place.
+
+**Option A: put the file into the Userscripts folder**
+
+1. Download [`hide-ai-for-artlist.user.js`](../../releases/latest) from the latest release.
+2. Open the **Userscripts** app. Under **Save Location** you see the folder it reads scripts from. By default that's a hidden folder; to open it, press **⇧⌘G** in Finder and paste:
+   ```
+   ~/Library/Containers/com.userscripts.macos.Userscripts-Extension/Data/Documents/scripts
+   ```
+3. Drag the downloaded file into that folder.
+4. Quit Safari completely (**⌘Q**), open it again and go to `artlist.io`.
+
+**Option B: paste it into the Userscripts editor**
+
+1. Open the [userscript file](https://raw.githubusercontent.com/akrota/hide-ai-for-artlist/main/userscript/hide-ai-for-artlist.user.js), select everything (**⌘A**) and copy it (**⌘C**).
+2. In Safari, click the Userscripts icon in the toolbar and choose **Open Extension Page**.
+3. Click **+** at the top left and choose **New JS**.
+4. Select everything in the editor (**⌘A**), paste (**⌘V**) and click **Save**.
+
+**Done when:** "Hide AI for Artlist" shows up in the Userscripts list with its switch turned on. If Safari asks on `artlist.io`, choose **Always Allow on This Website**.
+
 **Differences to the Chrome extension:** no own icon or `ON`/`OFF` badge, and the AI start page may flash for a split second before the redirect.
 
 ## Install in Firefox or any other browser (userscript)
