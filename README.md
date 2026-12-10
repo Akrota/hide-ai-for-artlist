@@ -13,9 +13,9 @@ No AI, just music, SFX and footage.
 ![Downloads](https://img.shields.io/github/downloads/Akrota/hide-ai-for-artlist/total?label=downloads&color=2ea043)
 ![License: MIT](https://img.shields.io/badge/license-MIT-lightgrey)
 
-<a href="https://github.com/Akrota/hide-ai-for-artlist/releases/latest"><img src="assets/download.svg" height="46" alt="Download"></a>
+<a href="#install"><img src="assets/download.svg" height="46" alt="Download"></a>
 
-[**Install**](#install) · [**Report a problem**](../../issues)
+[**All versions**](../../releases) · [**Report a problem**](../../issues)
 
 </div>
 
