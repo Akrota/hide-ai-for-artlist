@@ -10,9 +10,12 @@ No AI, just music, SFX and footage.
 ![Chrome](https://img.shields.io/badge/Chrome-extension-4285F4?logo=googlechrome&logoColor=white)
 ![Safari](https://img.shields.io/badge/Safari-userscript-006CFF?logo=safari&logoColor=white)
 ![Firefox](https://img.shields.io/badge/Firefox-userscript-FF7139?logo=firefoxbrowser&logoColor=white)
+![Downloads](https://img.shields.io/github/downloads/Akrota/hide-ai-for-artlist/total?label=downloads&color=2ea043)
 ![License: MIT](https://img.shields.io/badge/license-MIT-lightgrey)
 
-[**Download**](../../releases/latest) · [**Install**](#install) · [**Report a problem**](../../issues)
+<a href="https://github.com/Akrota/hide-ai-for-artlist/releases/latest"><img src="assets/download.svg" height="46" alt="Download"></a>
+
+[**Install**](#install) · [**Report a problem**](../../issues)
 
 </div>
 
