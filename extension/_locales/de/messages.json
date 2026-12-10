@@ -1,0 +1,23 @@
+{
+  "extName": {
+    "message": "Hide AI for Artlist"
+  },
+  "extDescription": {
+    "message": "Blendet KI-Tools auf artlist.io aus und führt direkt zum Stock-Music-Katalog. Keine KI, nur Musik, SFX und Footage."
+  },
+  "statusOn": {
+    "message": "Aktiviert"
+  },
+  "statusOff": {
+    "message": "Deaktiviert"
+  },
+  "hintOn": {
+    "message": "Startseite → Stock-Music-Katalog. KI-Tools ausgeblendet."
+  },
+  "hintOff": {
+    "message": "Artlist wird unverändert angezeigt."
+  },
+  "loading": {
+    "message": "Wird geladen …"
+  }
+}

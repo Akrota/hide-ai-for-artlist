@@ -1,5 +1,5 @@
-# Baut bei jedem Tag wie "v1.0.0" automatisch ein installierbares ZIP
-# und hängt es an das GitHub-Release.
+# Builds an installable ZIP for every tag like "v1.0.0"
+# and attaches it to the GitHub release.
 name: Release
 
 on:
@@ -16,21 +16,21 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Version im Manifest prüfen
+      - name: Check manifest version
         run: |
           TAG="${GITHUB_REF_NAME#v}"
           MANIFEST=$(jq -r .version extension/manifest.json)
           if [ "$TAG" != "$MANIFEST" ]; then
-            echo "Tag v$TAG passt nicht zur manifest.json-Version $MANIFEST" >&2
+            echo "Tag v$TAG does not match manifest.json version $MANIFEST" >&2
             exit 1
           fi
 
-      - name: ZIP bauen
+      - name: Build ZIP
         run: |
           cd extension
           zip -r "../hide-ai-for-artlist-${GITHUB_REF_NAME}.zip" . -x ".*"
 
-      - name: Release veröffentlichen
+      - name: Publish release
         uses: softprops/action-gh-release@v2
         with:
           files: hide-ai-for-artlist-${{ github.ref_name }}.zip

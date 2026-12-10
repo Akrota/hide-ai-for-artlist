@@ -1,12 +1,13 @@
-// Hide AI for Artlist – Service Worker
-// Schaltet die Redirect-Regel und das Badge passend zum gespeicherten Zustand.
+// Hide AI for Artlist – Service worker
+// Turns the redirect rule and the toolbar badge on or off
+// to match the stored state.
 
 const RULE_ID = 1;
 const TARGET_URL = "https://artlist.io/royalty-free-music";
 
-// Greift nur bei der nackten Startseite (mit oder ohne "/", optional mit
-// Query-String wie ?utm_source=...). Unterseiten wie /sfx, /footage oder
-// Song-Links passen nicht auf das Muster und bleiben unberührt.
+// Matches only the bare start page (with or without "/", optionally with a
+// query string such as ?utm_source=...). Subpages like /sfx, /footage or
+// song links don't match and stay untouched.
 const REDIRECT_RULE = {
   id: RULE_ID,
   priority: 1,
@@ -35,7 +36,7 @@ async function applyState(enabled) {
   await chrome.action.setBadgeBackgroundColor({
     color: enabled ? "#1E9E5A" : "#7A7A7A"
   });
-  // Nicht jeder Browser kennt setBadgeTextColor (z. B. ältere Safari-Versionen).
+  // Not every browser supports setBadgeTextColor (e.g. older Safari versions).
   if (typeof chrome.action.setBadgeTextColor === "function") {
     await chrome.action.setBadgeTextColor({ color: "#FFFFFF" });
   }
@@ -45,14 +46,14 @@ async function syncFromStorage() {
   try {
     await applyState(await getEnabled());
   } catch (err) {
-    console.error("[Hide AI for Artlist] Zustand konnte nicht angewendet werden:", err);
+    console.error("[Hide AI for Artlist] Could not apply state:", err);
   }
 }
 
 chrome.runtime.onInstalled.addListener(async () => {
   const stored = await chrome.storage.local.get("enabled");
   if (typeof stored.enabled !== "boolean") {
-    await chrome.storage.local.set({ enabled: true }); // Standard: aktiviert
+    await chrome.storage.local.set({ enabled: true }); // default: enabled
   }
   await syncFromStorage();
 });
@@ -62,10 +63,10 @@ chrome.runtime.onStartup.addListener(syncFromStorage);
 chrome.storage.onChanged.addListener((changes, area) => {
   if (area === "local" && "enabled" in changes) {
     applyState(changes.enabled.newValue !== false).catch((err) =>
-      console.error("[Hide AI for Artlist] Umschalten fehlgeschlagen:", err)
+      console.error("[Hide AI for Artlist] Toggle failed:", err)
     );
   }
 });
 
-// Auch beim Aufwachen des Service Workers den Zustand abgleichen.
+// Also sync whenever the service worker wakes up.
 syncFromStorage();

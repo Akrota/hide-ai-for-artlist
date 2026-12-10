@@ -3,30 +3,27 @@
 # Hide AI for Artlist
 
 **Hide AI tools on artlist.io and skip straight to the stock music catalog. No AI, just music, SFX and footage.**
-Chrome extension (Manifest V3), also works in Edge, Brave, Arc and Safari.
 
----
+A small browser extension for Chrome (and Safari). Open `artlist.io` and you land directly in the stock music catalog at [artlist.io/royalty-free-music](https://artlist.io/royalty-free-music) instead of the AI start page. Menu items, buttons, badges and cards for the AI tools are hidden. One click on the toolbar icon turns everything on or off; the badge shows `ON` or `OFF`.
 
-Kleine Browser-Erweiterung für Chrome (und Safari): Wer `artlist.io` öffnet, landet direkt im Stock-Music-Katalog unter [artlist.io/royalty-free-music](https://artlist.io/royalty-free-music). Menüpunkte, Buttons, Badges und Karten zu den KI-Tools werden ausgeblendet. Ein Klick aufs Icon schaltet alles an oder aus; das Badge am Icon zeigt `ON` oder `OFF`.
+Works in Chrome, Edge, Brave, Arc, Vivaldi and other Chromium browsers. The extension is in English and switches to German automatically when your browser is set to German.
 
-> Inoffiziell, nicht mit Artlist verbunden. Die Erweiterung ändert nur, was dein Browser anzeigt.
+> Unofficial, not affiliated with Artlist. The extension only changes what your own browser displays.
 
-## Installation in Chrome (2 Minuten)
+## Install in Chrome (2 minutes)
 
-1. Unter **[Releases](../../releases/latest)** die Datei `hide-ai-for-artlist-vX.Y.Z.zip` herunterladen.
-2. Die ZIP-Datei entpacken und den Ordner an einen festen Platz legen (z. B. `Dokumente`). Nicht löschen: Chrome lädt die Erweiterung aus diesem Ordner.
-3. In Chrome `chrome://extensions` öffnen.
-4. Oben rechts **Entwicklermodus** einschalten.
-5. **Entpackte Erweiterung laden** klicken und den entpackten Ordner wählen (der Ordner, in dem `manifest.json` liegt).
-6. Über das Puzzle-Symbol in der Leiste die Erweiterung anpinnen.
+1. Go to **[Releases](../../releases/latest)** and download `hide-ai-for-artlist-vX.Y.Z.zip`.
+2. Unzip it and move the folder to a permanent place (e.g. `Documents`). Don't delete it: Chrome loads the extension from this folder.
+3. Open `chrome://extensions` in Chrome.
+4. Turn on **Developer mode** (top right).
+5. Click **Load unpacked** and select the unzipped folder (the one that contains `manifest.json`).
+6. Pin the extension via the puzzle icon in the toolbar.
 
-Funktioniert genauso in Edge, Brave, Arc, Vivaldi und anderen Chromium-Browsern.
+**Update:** download the new ZIP, replace the old folder with it and click ↻ on the extension in `chrome://extensions`.
 
-**Update:** neues ZIP herunterladen, den alten Ordner damit ersetzen und in `chrome://extensions` beim Eintrag auf ↻ klicken.
+## Install in Safari (Mac, with Xcode)
 
-## Installation in Safari (Mac, mit Xcode)
-
-Safari lädt keine ZIP-Dateien, die Erweiterung wird einmal mit Xcode als kleine Mac-App gebaut. Voraussetzung: Xcode aus dem App Store.
+Safari can't load a ZIP; the extension is built once with Xcode as a small Mac app. Requirement: Xcode from the App Store.
 
 ```bash
 git clone https://github.com/akrota/hide-ai-for-artlist.git
@@ -41,56 +38,58 @@ open "safari/Hide AI for Artlist/Hide AI for Artlist.xcodeproj"
 
 In Xcode:
 
-1. Links das Projekt wählen, unter **Signing & Capabilities** bei beiden Targets dein Team eintragen (ein kostenloses Apple-ID-Team reicht für den eigenen Mac).
-2. Oben das Schema **Hide AI for Artlist (macOS)** wählen und **⌘R** drücken. Die App startet einmal und kann wieder geschlossen werden.
-3. In Safari: **Einstellungen → Erweitert → „Funktionen für Webentwickler anzeigen“** aktivieren.
-4. **Einstellungen → Entwickler → „Nicht signierte Erweiterungen erlauben“** aktivieren. Das muss nach jedem Safari-Neustart wiederholt werden, solange die App nicht mit einem bezahlten Developer-Account signiert ist.
-5. **Einstellungen → Erweiterungen** → „Hide AI for Artlist“ einschalten und für `artlist.io` **Immer erlauben** wählen.
+1. Select the project on the left and set your team under **Signing & Capabilities** for both targets (a free Apple ID team is enough for your own Mac).
+2. Pick the **Hide AI for Artlist (macOS)** scheme at the top and press **⌘R**. The app launches once and can be closed again.
+3. In Safari: **Settings → Advanced → "Show features for web developers"**.
+4. **Settings → Developer → "Allow unsigned extensions"**. You need to repeat this after every Safari restart unless the app is signed with a paid Apple Developer account.
+5. **Settings → Extensions** → turn on "Hide AI for Artlist" and choose **Always Allow** for `artlist.io`.
 
-## Funktionen
+## Features
 
-| Funktion | Umsetzung |
+| Feature | How it works |
 |---|---|
-| Ein/Aus mit Badge | `popup.js` speichert `enabled` in `chrome.storage.local` (Standard: an); `background.js` setzt Badge `ON`/`OFF` |
-| Weiterleitung nur der Startseite | Dynamische `declarativeNetRequest`-Regel für `artlist.io` und `artlist.io/` (optional mit `?…`). `/sfx`, `/footage`, Song-Links bleiben unberührt |
-| Weiterleitung bei Klick aufs Logo | `content.js` fängt Seitenwechsel innerhalb der Next.js-App ab, die ohne Neuladen passieren |
-| KI-Elemente ausblenden | `content.js` mit `MutationObserver`: Links, deren erster Pfadteil `ai` oder `ai-…` ist (z. B. `/ai-voiceover`), Buttons und Menüpunkte mit „AI“ im Text, kleine „AI“-Badges. Beim Ausschalten wird alles wieder eingeblendet |
+| On/off with badge | `popup.js` stores `enabled` in `chrome.storage.local` (default: on); `background.js` sets the `ON`/`OFF` badge |
+| Redirect only the start page | Dynamic `declarativeNetRequest` rule for `artlist.io` and `artlist.io/` (optionally with `?…`). `/sfx`, `/footage` and song links stay untouched |
+| Redirect when clicking the logo | `content.js` catches page changes inside the Next.js app that happen without a reload |
+| Hide AI elements | `content.js` with a `MutationObserver`: links to AI subdomains (`toolkit.`, `studio.`, `flows.`, `image-editor.`) and AI paths (`/ai/…`, `/mcp`), buttons and menu items with "AI" in their text, small "AI" badges. Turning the extension off shows everything again |
+| English and German | Texts live in `_locales/en` and `_locales/de`; Chrome picks the language of your browser |
 
-## Projektaufbau
+## Project structure
 
 ```
 hide-ai-for-artlist/
-├── extension/          ← dieser Ordner ist die Erweiterung
+├── extension/          ← this folder is the extension
 │   ├── manifest.json
 │   ├── background.js
 │   ├── content.js
 │   ├── popup.html
 │   ├── popup.css
 │   ├── popup.js
+│   ├── _locales/       ← en (default) and de
 │   └── icons/
-├── assets/             ← Icon als SVG (groß und Kleinformat)
+├── assets/             ← icon as SVG (large and small size)
 ├── .github/workflows/release.yml
 ├── README.md
 └── LICENSE
 ```
 
-## Neue Version veröffentlichen (für Maintainer)
+## Publishing a new version (maintainers)
 
-1. `version` in `extension/manifest.json` erhöhen, z. B. auf `1.0.1`.
-2. Committen und einen passenden Tag pushen:
+1. Bump `version` in `extension/manifest.json`, e.g. to `1.1.1`.
+2. Commit and push a matching tag:
 
 ```bash
-git commit -am "Version 1.0.1"
-git tag v1.0.1
+git commit -am "Version 1.1.1"
+git tag v1.1.1
 git push && git push --tags
 ```
 
-GitHub Actions baut dann das ZIP und hängt es an das Release. Tag und Manifest-Version müssen übereinstimmen, sonst bricht der Build ab.
+GitHub Actions then builds the ZIP and attaches it to the release. The tag and the manifest version must match, otherwise the build fails.
 
-## Wenn etwas nicht mehr ausgeblendet wird
+## If something is no longer hidden
 
-Artlist ändert seine Seite gelegentlich. Neue KI-Pfade lassen sich in `extension/content.js` in der Liste `KNOWN_AI_PATHS` ergänzen. Issues und Pull Requests sind willkommen.
+Artlist changes its site from time to time. New AI subdomains or paths can be added in `extension/content.js` to `AI_SUBDOMAINS` and `AI_FIRST_SEGMENTS`. Issues and pull requests are welcome.
 
-## Lizenz
+## License
 
-MIT, siehe [LICENSE](LICENSE).
+MIT, see [LICENSE](LICENSE).

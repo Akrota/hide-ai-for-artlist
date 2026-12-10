@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -10,7 +10,7 @@
   <main class="card">
     <header class="head">
       <img src="icons/icon-48.png" alt="" class="logo" width="28" height="28">
-      <h1>Hide AI for Artlist</h1>
+      <h1 data-i18n="extName">Hide AI for Artlist</h1>
     </header>
 
     <label class="switch-row" for="toggle">
@@ -18,7 +18,7 @@
         <input type="checkbox" id="toggle" role="switch" aria-describedby="status">
         <span class="slider" aria-hidden="true"></span>
       </span>
-      <span id="status" class="status">Wird geladen …</span>
+      <span id="status" class="status" data-i18n="loading">Loading …</span>
     </label>
 
     <p class="hint" id="hint"></p>

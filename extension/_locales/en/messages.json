@@ -1,0 +1,30 @@
+{
+  "extName": {
+    "message": "Hide AI for Artlist",
+    "description": "Extension name"
+  },
+  "extDescription": {
+    "message": "Hide AI tools on artlist.io and skip straight to the stock music catalog. No AI, just music, SFX and footage.",
+    "description": "Extension description, max 132 characters"
+  },
+  "statusOn": {
+    "message": "Enabled",
+    "description": "Popup status when the extension is active"
+  },
+  "statusOff": {
+    "message": "Disabled",
+    "description": "Popup status when the extension is inactive"
+  },
+  "hintOn": {
+    "message": "Start page → stock music catalog. AI tools hidden.",
+    "description": "Popup hint when active"
+  },
+  "hintOff": {
+    "message": "Artlist is shown unchanged.",
+    "description": "Popup hint when inactive"
+  },
+  "loading": {
+    "message": "Loading …",
+    "description": "Popup status before the state is read"
+  }
+}
