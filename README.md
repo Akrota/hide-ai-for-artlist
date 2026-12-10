@@ -6,9 +6,18 @@
 
 A small browser extension for Chrome (and Safari). Open `artlist.io` and you land directly in the stock music catalog at [artlist.io/royalty-free-music](https://artlist.io/royalty-free-music) instead of the AI start page. Menu items, buttons, badges and cards for the AI tools are hidden. One click on the toolbar icon turns everything on or off; the badge shows `ON` or `OFF`.
 
-Works in Chrome, Edge, Brave, Arc, Vivaldi and other Chromium browsers. The extension is in English and switches to German automatically when your browser is set to German.
+Works in Chrome, Edge, Brave, Arc, Vivaldi and other Chromium browsers. The extension is in English and switches to German automatically when your browser is set to German. For **Safari** and **Firefox** there is an easy [userscript version](#install-in-safari-easy-userscript).
 
 > Unofficial, not affiliated with Artlist. The extension only changes what your own browser displays.
+
+## Which install is right for me?
+
+| Browser | Recommended | Effort |
+|---|---|---|
+| Chrome, Edge, Brave, Arc | [Extension (ZIP)](#install-in-chrome-2-minutes) | 2 minutes |
+| Safari | [Userscript](#install-in-safari-easy-userscript) | 3 minutes, free app from the App Store |
+| Firefox | [Userscript](#install-in-firefox-or-any-other-browser-userscript) | 2 minutes |
+| Safari, full extension | [Build with Xcode](#install-in-safari-full-extension-with-xcode) | For tinkerers |
 
 ## Install in Chrome (2 minutes)
 
@@ -21,7 +30,27 @@ Works in Chrome, Edge, Brave, Arc, Vivaldi and other Chromium browsers. The exte
 
 **Update:** download the new ZIP, replace the old folder with it and click ↻ on the extension in `chrome://extensions`.
 
-## Install in Safari (Mac, with Xcode)
+## Install in Safari (easy, userscript)
+
+Uses the free app [Userscripts](https://apps.apple.com/app/userscripts/id1463298887) from the Mac App Store, which runs small scripts on websites. Works on Mac, iPhone and iPad.
+
+1. Install **Userscripts** from the App Store and open it once. Pick any folder for your scripts when asked (e.g. `Documents/Userscripts`).
+2. In Safari: **Settings → Extensions** → turn on **Userscripts**.
+3. Open the [userscript file](https://raw.githubusercontent.com/akrota/hide-ai-for-artlist/main/userscript/hide-ai-for-artlist.user.js) in Safari, click the Userscripts icon in the toolbar and choose **Install**.
+4. Open `artlist.io`. If Safari asks, allow Userscripts on this website (**Always Allow on This Website**).
+
+**On/off:** click the Userscripts icon in the toolbar and switch the script off or on, then reload the page.
+
+**Differences to the Chrome extension:** no own icon or `ON`/`OFF` badge, and the AI start page may flash for a split second before the redirect.
+
+## Install in Firefox or any other browser (userscript)
+
+1. Install a userscript manager: [Violentmonkey](https://violentmonkey.github.io/) or [Tampermonkey](https://www.tampermonkey.net/).
+2. Open the [userscript file](https://raw.githubusercontent.com/akrota/hide-ai-for-artlist/main/userscript/hide-ai-for-artlist.user.js) and confirm **Install**.
+
+Updates are picked up automatically by the userscript manager. On/off works via the manager's toolbar icon.
+
+## Install in Safari (full extension, with Xcode)
 
 Safari can't load a ZIP; the extension is built once with Xcode as a small Mac app. Requirement: Xcode from the App Store.
 
@@ -67,6 +96,8 @@ hide-ai-for-artlist/
 │   ├── popup.js
 │   ├── _locales/       ← en (default) and de
 │   └── icons/
+├── userscript/         ← generated userscript for Safari/Firefox
+├── scripts/            ← build-userscript.sh
 ├── assets/             ← icon as SVG (large and small size)
 ├── .github/workflows/release.yml
 ├── README.md
@@ -75,16 +106,17 @@ hide-ai-for-artlist/
 
 ## Publishing a new version (maintainers)
 
-1. Bump `version` in `extension/manifest.json`, e.g. to `1.1.1`.
-2. Commit and push a matching tag:
+1. Bump `version` in `extension/manifest.json`, e.g. to `1.2.1`.
+2. Rebuild the userscript: `sh scripts/build-userscript.sh` (it is generated from `extension/content.js`, never edit it by hand).
+3. Commit and push a matching tag:
 
 ```bash
-git commit -am "Version 1.1.1"
-git tag v1.1.1
+git add -A && git commit -m "Version 1.2.1"
+git tag v1.2.1
 git push && git push --tags
 ```
 
-GitHub Actions then builds the ZIP and attaches it to the release. The tag and the manifest version must match, otherwise the build fails.
+GitHub Actions then builds the ZIP and attaches it, together with the userscript, to the release. The tag and the manifest version must match, otherwise the build fails.
 
 ## If something is no longer hidden
 
