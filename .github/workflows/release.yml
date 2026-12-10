@@ -1,0 +1,37 @@
+# Baut bei jedem Tag wie "v1.0.0" automatisch ein installierbares ZIP
+# und hängt es an das GitHub-Release.
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Version im Manifest prüfen
+        run: |
+          TAG="${GITHUB_REF_NAME#v}"
+          MANIFEST=$(jq -r .version extension/manifest.json)
+          if [ "$TAG" != "$MANIFEST" ]; then
+            echo "Tag v$TAG passt nicht zur manifest.json-Version $MANIFEST" >&2
+            exit 1
+          fi
+
+      - name: ZIP bauen
+        run: |
+          cd extension
+          zip -r "../hide-ai-for-artlist-${GITHUB_REF_NAME}.zip" . -x ".*"
+
+      - name: Release veröffentlichen
+        uses: softprops/action-gh-release@v2
+        with:
+          files: hide-ai-for-artlist-${{ github.ref_name }}.zip
+          generate_release_notes: true

@@ -1,0 +1,43 @@
+{
+  "manifest_version": 3,
+  "name": "Hide AI for Artlist",
+  "version": "1.0.0",
+  "description": "Hide AI tools on artlist.io and skip straight to the stock music catalog. No AI, just music, SFX and footage.",
+  "permissions": [
+    "storage",
+    "declarativeNetRequest"
+  ],
+  "host_permissions": [
+    "*://artlist.io/*",
+    "*://*.artlist.io/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "*://artlist.io/*",
+        "*://*.artlist.io/*"
+      ],
+      "js": ["content.js"],
+      "run_at": "document_start",
+      "all_frames": false
+    }
+  ],
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "action": {
+    "default_title": "Hide AI for Artlist",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "32": "icons/icon-32.png",
+      "48": "icons/icon-48.png"
+    }
+  }
+}
